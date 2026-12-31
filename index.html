@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دیاریی تایبەت</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #10141d 0%, #1d2432 65%, #2b2d31 65%, #1f2024 100%);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+      text-align: center;
+    }
+    .hint {
+      font-size: 20px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 20px;
+      border-radius: 999px;
+      margin-bottom: 36px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .scene {
+      position: relative;
+      width: 340px;
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+    /* لاندکرۆزەر ٢٠٠٦ */
+    .car {
+      position: relative;
+      width: 310px;
+      height: 135px;
+      transition: transform 0.5s ease;
+    }
+    .car-top {
+      position: absolute;
+      top: 0;
+      right: 28px;
+      width: 215px;
+      height: 58px;
+      background: #f2f4f7;
+      border-radius: 18px 26px 0 0;
+      border: 2px solid #cfd5dd;
+      border-bottom: none;
+    }
+    .window-back, .window-front {
+      position: absolute;
+      top: 8px;
+      height: 44px;
+      background: #090b10;
+      border: 2px solid #222;
+    }
+    .window-back {
+      left: 14px;
+      width: 88px;
+      border-radius: 10px 4px 2px 2px;
+    }
+    .window-front {
+      right: 14px;
+      width: 86px;
+      border-radius: 4px 18px 2px 2px;
+    }
+    .car-body {
+      position: absolute;
+      top: 56px;
+      width: 310px;
+      height: 60px;
+      background: linear-gradient(180deg, #ffffff 0%, #dfe4ec 100%);
+      border-radius: 14px 22px 10px 10px;
+      border: 2px solid #c5ccd6;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.45);
+    }
+    .stripe {
+      position: absolute;
+      top: 26px;
+      left: 18px;
+      right: 24px;
+      height: 6px;
+      background: linear-gradient(90deg, #b89b5e, #e2c88b, #b89b5e);
+      border-radius: 4px;
+    }
+    .headlight {
+      position: absolute;
+      right: 2px;
+      top: 10px;
+      width: 14px;
+      height: 20px;
+      background: #fff6cc;
+      border-radius: 4px;
+      box-shadow: 0 0 16px #fff3b0;
+    }
+    /* دەرگا */
+    .door {
+      position: absolute;
+      top: 56px;
+      right: 84px;
+      width: 86px;
+      height: 58px;
+      background: #eef1f6;
+      border: 2px solid #aeb7c4;
+      border-radius: 6px;
+      transform-origin: right center;
+      transition: transform 0.7s ease;
+      z-index: 3;
+    }
+    .door::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 16px;
+      width: 14px;
+      height: 5px;
+      background: #8892a0;
+      border-radius: 3px;
+    }
+    .scene.open .door {
+      transform: perspective(400px) rotateY(68deg);
+    }
+    .wheel {
+      position: absolute;
+      bottom: 0;
+      width: 54px;
+      height: 54px;
+      background: #14161a;
+      border-radius: 50%;
+      border: 4px solid #343942;
+      display: grid;
+      place-items: center;
+      z-index: 4;
+    }
+    .wheel::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      background: #cfd5dd;
+      border-radius: 50%;
+      border: 3px solid #7c8594;
+    }
+    .wheel.back { left: 36px; }
+    .wheel.front { right: 34px; }
+
+    /* پیاو بە جلی کوردییەوە */
+    .man {
+      position: absolute;
+      bottom: 18px;
+      right: 105px;
+      width: 72px;
+      height: 155px;
+      opacity: 0;
+      transform: translateY(15px) scale(0.85);
+      transition: all 0.7s ease 0.45s;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .scene.open .man {
+      opacity: 1;
+      transform: translate(35px, 12px) scale(1);
+    }
+    .jamana {
+      width: 34px;
+      height: 16px;
+      background: repeating-linear-gradient(45deg, #111 0 3px, #fff 3px 6px);
+      border-radius: 12px 12px 4px 4px;
+      margin: 0 auto;
+    }
+    .head {
+      width: 28px;
+      height: 28px;
+      background: #e5b894;
+      border-radius: 50%;
+      margin: -2px auto 0;
+      position: relative;
+    }
+    .mustache {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      height: 4px;
+      background: #1c1c1c;
+      border-radius: 4px;
+    }
+    .chogha {
+      width: 48px;
+      height: 46px;
+      background: #3d4856;
+      border-radius: 12px 12px 4px 4px;
+      margin: 2px auto 0;
+      position: relative;
+    }
+    .pshten {
+      position: absolute;
+      bottom: -4px;
+      left: -2px;
+      right: -2px;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #8b2635 0 5px, #d4a359 5px 9px);
+      border-radius: 4px;
+    }
+    .rank {
+      width: 52px;
+      height: 54px;
+      background: #2f3844;
+      margin: 2px auto 0;
+      border-radius: 6px 6px 14px 14px;
+      position: relative;
+    }
+    .rank::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 24px;
+      width: 4px;
+      height: 28px;
+      background: #1d2432;
+    }
+
+    /* پەڕە گەورەکە */
+    .poster {
+      position: absolute;
+      top: -125px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.2);
+      width: 295px;
+      background: #fffdf5;
+      color: #111;
+      border: 4px solid #111;
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+      opacity: 0;
+      transition: all 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) 1s;
+      z-index: 10;
+    }
+    .scene.open .poster {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .line1 { font-size: 21px; font-weight: 900; color: #b91c1c; margin-bottom: 8px; }
+    .line2 { font-size: 18px; font-weight: 800; color: #1d4ed8; margin-bottom: 8px; direction: ltr; }
+    .line3 { font-size: 19px; font-weight: 800; color: #111827; }
+  </style>
+</head>
+<body>
+
+  <div class="hint" id="hintText">پەنجە لە سەیارە بدە بۆ بینینی دیاریەکە</div>
+
+  <div class="scene" id="carScene">
+    <div class="car">
+      <div class="car-top">
+        <div class="window-back"></div>
+        <div class="window-front"></div>
+      </div>
+      <div class="car-body">
+        <div class="stripe"></div>
+        <div class="headlight"></div>
+      </div>
+      <div class="door"></div>
+      <div class="wheel back"></div>
+      <div class="wheel front"></div>
+    </div>
+
+    <div class="man">
+      <div class="poster">
+        <div class="line1">ئالانە دەڵەقۆڕ جەژنت پیرۆزبێ</div>
+        <div class="line2">6/1/2011</div>
+        <div class="line3">لەم ڕۆژەدا قەحبەیەک هاتە دنیاوە</div>
+      </div>
+      <div class="jamana"></div>
+      <div class="head"><div class="mustache"></div></div>
+      <div class="chogha"><div class="pshten"></div></div>
+      <div class="rank"></div>
+    </div>
+  </div>
+
+  <audio id="exitSound" src="sound.mp3" preload="auto"></audio>
+
+  <script>
+    const scene = document.getElementById("carScene");
+    const hint = document.getElementById("hintText");
+    const sound = document.getElementById("exitSound");
+    let opened = false;
+
+    scene.addEventListener("click", () => {
+      if (opened) return;
+      opened = true;
+
+      scene.classList.add("open");
+      hint.textContent = "دیارییەکە کرایەوە!";
+
+      sound.load();
+
+      setTimeout(() => {
+        sound.currentTime = 0;
+        sound.play().catch((err) => console.log("Audio error:", err));
+      }, 450);
+    });
+  </script>
+</body>
+</html>
